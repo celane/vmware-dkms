@@ -1,0 +1,20 @@
+Source: vmware-dkms
+Section: kernel
+Priority: optional
+Maintainer: Orestis Korakitis <orestis.kor@gmail.com>
+Build-Depends: debhelper-compat (= 13), dkms, dh-dkms
+Standards-Version: 4.6.0
+Homepage: https://github.com/orestiskor/vmware-dkms
+Vcs-Git: https://github.com/orestiskor/vmware-dkms.git
+Vcs-Browser: https://github.com/orestiskor/vmware-dkms
+
+Package: vmware-dkms
+Architecture: amd64
+Depends: ${misc:Depends}, dkms, linux-headers-generic | linux-headers
+Description: VMware kernel modules (DKMS)
+ This package provides the vmmon and vmnet kernel modules for VMware
+ Workstation and Player via DKMS.
+ .
+ DKMS (Dynamic Kernel Module Support) allows for automatic
+ recompilation of kernel modules when a new kernel is installed.
+ Depends on the linux-headers package or kernel sources being installed.
