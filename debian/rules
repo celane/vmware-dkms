@@ -8,6 +8,8 @@ VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/-.*//' | sed 's/+pris
 	dh $@ --with dkms
 
 override_dh_install:
+	@test -x scripts/fetch-vmware-host-modules.sh || (echo "Missing executable fetch script: ./scripts/fetch-vmware-host-modules.sh"; exit 1)
+	./scripts/fetch-vmware-host-modules.sh
 	dh_install vmware-host-modules/* usr/src/vmware-dkms-$(VERSION)/vmware-host-modules
 
 override_dh_dkms:
