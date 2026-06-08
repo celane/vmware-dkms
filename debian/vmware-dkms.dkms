@@ -1,5 +1,5 @@
 PACKAGE_NAME="vmware-dkms"
-PACKAGE_VERSION="25H2u1"
+PACKAGE_VERSION="26H1"
 PROCS_NUM=`nproc --all`
 [ $PROCS_NUM -gt 16 ] && PROCS_NUM=16
 

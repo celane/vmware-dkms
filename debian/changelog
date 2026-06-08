@@ -1,3 +1,9 @@
+vmware-dkms (26H1) unstable; urgency=medium
+
+  * Update to version 26H1
+
+ -- Orestis Korakitis <orestis.kor@gmail.com>  Mon, 8 Jun 2026 23:00:00 +0100
+
 vmware-dkms (25H2u1) unstable; urgency=medium
 
   * Update to version 25H2u1

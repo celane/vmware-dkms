@@ -43,12 +43,12 @@ debuild -us -uc
 ```
 
 
-The resulting `.deb` will be in the parent directory (e.g., `../vmware-dkms_25H2u1_amd64.deb`).
+The resulting `.deb` will be in the parent directory (e.g., `../vmware-dkms_26H1_amd64.deb`).
 
 ## Source Fetching
 
 Module sources are automatically fetched from the GitHub repository during the `debuild` process. The build reads the version from `debian/changelog` and tries these GitHub tag patterns (in order):
-- `w<version>` (e.g., `w25H2u1`)
+- `w<version>` (e.g., `w26H1`)
 - `workstation-<version>`
 - `<version>`
 
