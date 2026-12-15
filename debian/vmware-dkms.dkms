@@ -1,5 +1,5 @@
 PACKAGE_NAME="vmware-dkms"
-PACKAGE_VERSION="26H1u1"
+PACKAGE_VERSION="#MODULE_VERSION#"
 PROCS_NUM=`nproc --all`
 [ $PROCS_NUM -gt 16 ] && PROCS_NUM=16
 
@@ -10,7 +10,7 @@ BUILT_MODULE_LOCATION[1]="vmware-host-modules/vmnet-only"
 DEST_MODULE_LOCATION[0]="/extra"
 DEST_MODULE_LOCATION[1]="/extra"
 
-MAKE="make -C vmware-host-modules KVERSION=${kernelver} -j${PROCS_NUM}"
+MAKE="make -C vmware-host-modules KVERSION=${kernelver} -j${PROCS_NUM} TARBALLS=''"
 INSTALL="make -C vmware-host-modules KVERSION=${kernelver} install"
 
 AUTOINSTALL="yes"
