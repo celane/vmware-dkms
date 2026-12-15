@@ -20,6 +20,13 @@ configure-stamp
 debian/debhelper-build-stamp/
 debian/files
 debian/.debhelper/
+debian/vmware-dkms.debhelper.log
+debian/vmware-dkms.dkms.debhelper
+debian/vmware-dkms.postinst.debhelper
+debian/vmware-dkms.debhelper.log
+debian/vmware-dkms.prerm.debhelper
+debian/vmware-dkms.substvars
+vmware-host-modules/
 
 # DKMS temporary files
 /usr/
