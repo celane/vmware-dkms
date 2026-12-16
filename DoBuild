@@ -112,6 +112,10 @@ fi
 echo "Modifying debian/control to set Package: vmware-dkms-$VERSION"
 sed -i "s/^Package:.*/Package: vmware-dkms-$VERSION/" debian/control
 
+echo "Modifying debian/vmware-dkms.dkms set set package name"
+cp debian/vmware-dkms.dkms debian/vmware-dkms-${VERSION}.dkms
+sed -i "s/^PACKAGE_NAME=.*/PACKAGE_NAME=\"vmware-dkms-$VERSION\"/" debian/vmware-dkms-${VERSION}.dkms
+
 echo "Starting the build"
 echo "debuild -uc -us -e VMVERSION=$VERSION -e REPO=$REPO"
 debuild -uc -us -e VMVERSION=$VERSION -e REPO=$REPO

@@ -20,14 +20,14 @@ PACKNAME := $(shell sed "/^Package:/s/vmware-dkms.*/vmware-dkms-$VMVERSION/" ./d
 override_dh_install:
 	@test -x scripts/fetch-vmware-host-modules.sh || (echo "Missing executable fetch script: ./scripts/fetch-vmware-host-modules.sh"; exit 1)
 	./scripts/fetch-vmware-host-modules.sh $(VMVERSION) $(REPO)
-	dh_install vmware-host-modules/* usr/src/vmware-dkms-$(VMVERSION)_$(VERSION)/vmware-host-modules
+	dh_install vmware-host-modules/* usr/src/vmware-dkms-$(VMVERSION)-$(VERSION)/vmware-host-modules
 
-override_dh_dkms:
-	dh_dkms -V $(VERSION)
+#override_dh_dkms:
+#	dh_dkms -V $(VERSION)
 
 override_dh_fixperms:
 	dh_fixperms
-	find debian/vmware-dkms/usr/src -type f -exec chmod -x {} \;
+	find debian/vmware-dkms-$(VMVERSION)/usr/src -type f -exec chmod -x {} \;
 
 override_dh_builddeb:
 	dh_builddeb --

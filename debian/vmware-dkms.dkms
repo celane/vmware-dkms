@@ -1,4 +1,4 @@
-PACKAGE_NAME="vmware-dkms"
+PACKAGE_NAME="vmware-dkms-17.6.2"
 PACKAGE_VERSION="#MODULE_VERSION#"
 PROCS_NUM=`nproc --all`
 [ $PROCS_NUM -gt 16 ] && PROCS_NUM=16
