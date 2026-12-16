@@ -1,0 +1,119 @@
+#!/bin/bash
+
+case "$1" in
+    '-h'|'--help'|'-?' )
+        echo "usage: $0 [vmware_version] [github author/repo]"
+        echo "with no arguments, attempt to auto-configure"
+        echo "NOTE: this is for deb packaging system"
+        exit 0
+    ;;
+esac
+
+
+
+
+VERSION=$1
+REPO=$2
+REPOINDEX=scripts/vmware-source-index.txt
+
+TMP_DIR=$(mktemp -d setup_XXXXXX)
+cleanup() {
+    rm -rf "$TMP_DIR"
+}
+trap cleanup EXIT
+
+
+if [ "x$VERSION" == "x" ]
+then
+    echo "No VMware version entered, use '$0 version' to enter manually."
+    echo
+    echo "Checking for installed VMware for its version"
+    vmw=$(which vmware)
+    if [ "x$vmw" == "x" ]
+    then
+       echo "VMware not found, exiting"
+       exit 1
+    fi
+    
+    vmv=''
+    vmv=$($vmw --version 2>/dev/null|grep -oP ' [1-9][0-9\.]+ ' |sed 's/ //g')
+    if [ "x$vmv" == "x" ]
+    then
+	echo "vmware version not found, exiting"
+	exit 1
+    fi
+    echo "Found VMware version $vmvN"
+    VERSION=$vmv
+else
+    echo "using manually entered VMware version $VERSION"
+fi
+
+
+if [ "x$REPO" == "x" ]
+then
+    if [ ! -e "$REPOINDEX" ]
+    then
+        echo "Repo index file $REPOINDEX not found, run make_index?"
+        exit 1
+    fi
+
+    echo
+    echo "checking $REPOINDEX to get vmware-modules for version $VERSION"
+    echo
+    repos=( $(grep "^$VERSION" "$REPOINDEX" ) )
+    if [ ${#repos} -eq 0 ]
+    then
+        echo "no repos provide that version; update repo index or try a different version"
+        exit 0
+    fi
+    echo "found repo(s) that might be suitable"
+    j=0
+    entry=0
+    okchoice=''
+    let NREP=${#repos}-2
+    echo "         Date      Size        Checksum  Author"
+    while [ $j -lt $NREP ]
+    do
+        let entry++
+        let k=j+1
+        url=${repos[$k]}
+        
+        z="${TMP_DIR}/vmware-modules.zip"
+	if curl -fsL "$url" -o $z ; then
+            auth=$(echo $url|awk -F/ '{print $4}')
+            size=$( ls -l $z|awk '{print $5}')
+            date=$(zipinfo -m $z|awk '/\/vmmon-only\/$/ {print $8 " " $9}')
+            cksum=$(cksum $z|awk '{print $1}')
+            printf "%d: %s %6d sum:%10d %s\n" $entry "$date" $size $cksum $auth
+            okchoice="$okchoice,$entry"
+	else
+            echo "error retrieving entry $entry: $url"
+        fi
+        rm $z
+        let j+=2
+    done
+    okchoice=${okchoice:1}
+    while true
+    do
+        read -p "Select $okchoice: " choice
+        if echo ",$okchoice," | grep -q ",$choice,"
+        then
+            break
+        fi
+        echo "invalid choice, try again"
+    done
+    let k="choice*2-1"
+    url=${repos[$k]}
+    REPO=$(echo $url|awk -F/ '{print $4 "/" $5}')            
+else
+    echo "user entered https://www.github.com/${REPO}  repo"
+fi
+
+echo "Modifying debian/control to set Package: vmware-dkms-$VERSION"
+sed -i "s/^Package:.*/Package: vmware-dkms-$VERSION/" debian/control
+
+echo "Starting the build"
+echo "debuild -uc -us -e VMVERSION=$VERSION -e REPO=$REPO"
+debuild -uc -us -e VMVERSION=$VERSION -e REPO=$REPO
+
+exit 0

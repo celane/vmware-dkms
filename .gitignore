@@ -10,6 +10,7 @@ modules.order
 Module.symvers
 
 # Debian build artifacts
+README.source
 debian/vmware-dkms/
 build-stamp
 configure-stamp
@@ -26,6 +27,8 @@ debian/vmware-dkms.postinst.debhelper
 debian/vmware-dkms.debhelper.log
 debian/vmware-dkms.prerm.debhelper
 debian/vmware-dkms.substvars
+debian/vmware-dkms-*
+debian/vmware-dkms-*/
 vmware-host-modules/
 
 # DKMS temporary files

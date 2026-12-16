@@ -13,14 +13,14 @@ VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/-.*//' | sed 's/+pris
 
 VMVERSION=17.6.2
 REPO=bytium/vm-host-modules
-
+PACKNAME := $(shell sed "/^Package:/s/vmware-dkms.*/vmware-dkms-$VMVERSION/" ./debian/control) 
 %:
 	dh $@ --with dkms
 
 override_dh_install:
 	@test -x scripts/fetch-vmware-host-modules.sh || (echo "Missing executable fetch script: ./scripts/fetch-vmware-host-modules.sh"; exit 1)
 	./scripts/fetch-vmware-host-modules.sh $(VMVERSION) $(REPO)
-	dh_install vmware-host-modules/* usr/src/vmware-dkms-$(VERSION)/vmware-host-modules
+	dh_install vmware-host-modules/* usr/src/vmware-dkms-$(VMVERSION)_$(VERSION)/vmware-host-modules
 
 override_dh_dkms:
 	dh_dkms -V $(VERSION)
