@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+#CEL: tags are unreliable, use branches
 # This is an AI-generated script
 
 set -euo pipefail
@@ -26,27 +27,15 @@ trap cleanup EXIT
 
 found_url=""
 found_tag=""
-archive_path="$TMP_DIR/upstream.tar.gz"
+archive_path="$TMP_DIR/upstream.zip"
 for tag in "${CANDIDATE_TAGS[@]}"; do
-  url="https://github.com/${REPO}/archive/refs/tags/${tag}.tar.gz"
-  if curl -fsL "$url" -o "$archive_path"; then
-    found_url="$url"
-    found_tag="$tag"
-    break
-  fi
+    url="https://github.com/${REPO}/archive/refs/heads/${tag}.zip"
+    if curl -fsL "$url" -o "$archive_path"; then
+	found_url="$url"
+	found_tag="$tag"
+	break
+    fi
 done
-
-if [[ -z "$found_url" ]]; then
-    archive_path="$TMP_DIR/upstream.zip"
-    for tag in "${CANDIDATE_TAGS[@]}"; do
-	url="https://github.com/${REPO}/archive/refs/heads/${tag}.zip"
-	if curl -fsL "$url" -o "$archive_path"; then
-	    found_url="$url"
-	    found_tag="$tag"
-	    break
-	fi
-    done
-fi
 
 if [[ -z "$found_url" ]]; then
   echo "No matching tag found for version '${VERSION}' in ${REPO}." >&2

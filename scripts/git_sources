@@ -1,5 +1,6 @@
 # prefix with https://www.github.com/
 mkubecek/vmware-host-modules
+celane/vmware-host-modules
 bytium/vm-host-modules
 luapenguin/vmware-host-modules
 philipl/vmware-host-modules
