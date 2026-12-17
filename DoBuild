@@ -116,6 +116,12 @@ echo "Modifying debian/vmware-dkms.dkms set set package name"
 cp debian/vmware-dkms.dkms debian/vmware-dkms-${VERSION}.dkms
 sed -i "s/^PACKAGE_NAME=.*/PACKAGE_NAME=\"vmware-dkms-$VERSION\"/" debian/vmware-dkms-${VERSION}.dkms
 
+# not clear that the -e environment in debuild is working...
+echo "Modifying debian/rules for VMVERSION and REPO"
+
+sed -i "s/^VMVERSION=.*/VMVERSION=$VERSION/" debian/rules
+sed -i "s|^REPO=.*|REPO=$REPO|" debian/rules
+
 echo "Starting the build"
 echo "debuild -uc -us -e VMVERSION=$VERSION -e REPO=$REPO"
 debuild -uc -us -e VMVERSION=$VERSION -e REPO=$REPO
